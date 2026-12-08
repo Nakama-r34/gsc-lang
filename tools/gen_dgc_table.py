@@ -54,7 +54,7 @@ typedef struct {
 """)
 
     for index, (name, _) in enumerate(categories):
-        out.write(f'#define DGC_PROP_{name} S("{name}")\n');
+        out.write(f'#define DGC_CAT_{name} S("{name}")\n');
 
     for index, (_, category_ranges) in enumerate(categories):
         out.write(f"static const DgcRange dgc_ranges_{index}[] = {{\n")
