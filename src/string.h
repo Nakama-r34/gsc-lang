@@ -4,14 +4,14 @@
 #include "common.h"
 
 typedef struct String {
-    uint8   *str;
-    uint64  size;
+    uint8  *ptr;
+    uint64  len;
 } String;
 
 #define STR_FMT "%.*s"
-#define STR_ARG(expr) (int)(expr).size, (expr).str
+#define STR_ARG(expr) (int)(expr).len, (expr).ptr
 
-#define S(expr) (String){ .str = (uint8 *)(expr), .size = __builtin_strlen(expr) }
+#define S(expr) (String){ .ptr = (uint8 *)(expr), .len = __builtin_strlen(expr) }
 
 bool is_upper(uint8 c);
 bool is_lower(uint8 c);
@@ -19,5 +19,7 @@ bool is_lower(uint8 c);
 bool char_is_alpha(uint8 c);
 bool char_is_num(uint8 c);
 bool char_is_whitespace(uint8 c);
+
+bool str_eq(String a, String b);
 
 #endif // STRING_H

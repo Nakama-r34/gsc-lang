@@ -11,7 +11,7 @@
 void lexer_print_token(Token token) {
     printf(
         "Token = Type: %-15s, Source: "STR_FMT"\n",
-        token_type_names[token.type].str,
+        token_type_names[token.type].ptr,
         STR_ARG(token.source)
     );
 }

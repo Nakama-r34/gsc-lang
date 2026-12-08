@@ -46,16 +46,16 @@ private inline Token make_token(Lexer *lexer, TokenType type) {
     return (Token) {
         .type = type,
         .source = {
-            .str  = lexer->start,
-            .size = lexer->current - lexer->start,
+            .ptr  = lexer->start,
+            .len = lexer->current - lexer->start,
         }
     };
 }
 
 void lexer_init(Lexer *lexer, String source) {
-    lexer->start = source.str;
+    lexer->start = source.ptr;
     lexer->current = lexer->start;
-    lexer->end = source.str + source.size;
+    lexer->end = source.ptr + source.len;
 }
 
 Token lexer_next_token(Lexer *lexer) {

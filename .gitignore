@@ -14,4 +14,6 @@ vendor/lockfile
 
 # Generated tables
 vendor/DerivedCoreProperties.txt
+vendor/DerivedGeneralCategory.txt
 src/dcp_table.h
+src/dgc_table.h

@@ -47,12 +47,17 @@ test: $(TARGET) $(TEST)
 vendor:
 	@mkdir -p vendor
 	@if [[ ! -f vendor/lockfile ]]; then 												\
-		curl																			\
-			-o vendor/DerivedCoreProperties.txt											\
-			https://www.unicode.org/Public/UCD/latest/ucd/DerivedCoreProperties.txt; 	\
-																						\
-		python tools/gen_dcp_table.py 													\
-		touch vendor/lockfile;															\
+		curl																					\
+			-o vendor/DerivedCoreProperties.txt													\
+			https://www.unicode.org/Public/UCD/latest/ucd/DerivedCoreProperties.txt; 			\
+																								\
+		python tools/gen_dcp_table.py 															\
+		curl																					\
+			-o DerivedGeneralCategory.txt 														\
+  			https://www.unicode.org/Public/UCD/latest/ucd/extracted/DerivedGeneralCategory.txt	\
+																								\
+		python tools/gen_dgc_table.py															\
+		touch vendor/lockfile;																	\
 	fi
 
 -include $(patsubst %.o,%.d,$(LIB_OBJS) $(TEST_OBJS) $(CLI_OBJ))

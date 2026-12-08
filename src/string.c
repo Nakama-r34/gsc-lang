@@ -1,3 +1,4 @@
+#include <string.h>
 #include "string.h"
 
 bool is_upper(uint8 c) {
@@ -18,5 +19,10 @@ bool char_is_num(uint8 c) {
 
 bool char_is_whitespace(uint8 c) {
     return c == ' ' || c == '\t' || c == '\r' || c == '\n';
+}
+
+bool str_eq(String a, String b) {
+    if (a.len != b.len) return false;
+    return strncmp(a.ptr, b.ptr, a.len) == 0;
 }
 
