@@ -1,5 +1,4 @@
-////////////////////////////////////////////////////
-// Lexer - Helper
+#include "lexer.h"
 
 private bool state_is_zero(Lexer *lexer) {
     if (lexer->start)    return false;
@@ -52,9 +51,6 @@ private inline Token make_token(Lexer *lexer, TokenType type) {
         }
     };
 }
-
-////////////////////////////////////////////////////
-// Lexer - External
 
 void lexer_init(Lexer *lexer, String source) {
     lexer->start = source.str;

@@ -1,8 +1,8 @@
 #ifndef LEXER_H
 #define LEXER_H
 
-////////////////////////////////////////////////////
-// Lexer
+#include "common.h"
+#include "string.h"
 
 typedef struct Lexer {
     uint8 *start;

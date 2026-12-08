@@ -1,5 +1,4 @@
-////////////////////////////////////////////////////
-// String
+#include "string.h"
 
 bool is_upper(uint8 c) {
     return 'A' <= c && c <= 'Z';

@@ -1,8 +1,5 @@
-#ifndef BASE_H
-#define BASE_H
-
-////////////////////////////////////////////////////
-// Base
+#ifndef COMMON_H
+#define COMMON_H
 
 #define private static
 #define global  static
@@ -27,4 +24,4 @@ typedef int8_t   int8;
 typedef float    float32;
 typedef double   float64;
 
-#endif // BASE_H
+#endif // COMMON_H

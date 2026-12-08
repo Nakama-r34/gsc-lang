@@ -1,8 +1,7 @@
 #ifndef STRING_H
 #define STRING_H
 
-////////////////////////////////////////////////////
-// String
+#include "common.h"
 
 typedef struct String {
     uint8   *str;

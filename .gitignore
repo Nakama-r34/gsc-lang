@@ -1,5 +1,10 @@
 # GF2 Debugger
 *.gf
 
+build
+
 # Exe
-test
+gscc
+
+# IDE stuffs
+.vscode
