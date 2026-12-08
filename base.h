@@ -4,6 +4,10 @@
 ////////////////////////////////////////////////////
 // Base
 
+#define private static
+#define global  static
+#define local   static
+
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
