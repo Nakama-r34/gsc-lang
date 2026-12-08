@@ -12,23 +12,19 @@
 #include <stdio.h>
 #include <string.h>
 #include <assert.h>
-typedef uint64_t u64;
-typedef uint32_t u32;
-typedef uint16_t u16;
-typedef uint8_t  u8;
+#include <stdbool.h>
 
-typedef int64_t  s64;
-typedef int32_t  s32;
-typedef int16_t  s16;
-typedef int8_t   s8;
+typedef uint64_t uint64;
+typedef uint32_t uint32;
+typedef uint16_t uint16;
+typedef uint8_t  uint8;
 
-typedef float    f32;
-typedef double   f64;
+typedef int64_t  int64;
+typedef int32_t  int32;
+typedef int16_t  int16;
+typedef int8_t   int8;
 
-typedef u8 b8;
-typedef u32 b32;
-
-#define true  1
-#define false 0
+typedef float    float32;
+typedef double   float64;
 
 #endif // BASE_H
