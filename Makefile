@@ -15,9 +15,9 @@ TEST := build/gscc-test
 
 CLI_OBJ := build/main.o
 
-.PHONY: all clean test
+.PHONY: all clean test vendor
 
-all: $(LIB) $(TARGET)
+all: vendor $(LIB) $(TARGET)
 
 $(LIB): $(LIB_OBJS)
 	@mkdir -p $(dir $@)
@@ -43,5 +43,16 @@ build/test/%.o: test/%.c
 
 test: $(TARGET) $(TEST)
 	$(TEST)
+
+vendor:
+	@mkdir -p vendor
+	@if [[ ! -f vendor/lockfile ]]; then 												\
+		curl																			\
+			-o vendor/DerivedCoreProperties.txt											\
+			https://www.unicode.org/Public/UCD/latest/ucd/DerivedCoreProperties.txt; 	\
+																						\
+		python tools/gen_dcp_table.py 													\
+		touch vendor/lockfile;															\
+	fi
 
 -include $(patsubst %.o,%.d,$(LIB_OBJS) $(TEST_OBJS) $(CLI_OBJ))

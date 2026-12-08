@@ -8,3 +8,10 @@ gscc
 
 # IDE stuffs
 .vscode
+
+# Lockfile so the build system knows if vendoring has happened
+vendor/lockfile
+
+# Generated tables
+vendor/DerivedCoreProperties.txt
+src/dcp_table.h
