@@ -128,6 +128,7 @@ private Token handle_digit(Lexer *lexer) {
     while (cp < 0x80 && isdigit(cp)) {
         NEXT_CODEPOINT;
     }
+    lexer->offset--;
 
     return (Token){
         .type = TK_NUMBER,
@@ -168,11 +169,10 @@ Token lexer_next_token(Lexer *lexer) {
 
     for (;;) {
         // Handle whitespace
-        if (is_whitespace(cp)) {
-            while (is_whitespace(cp))
-                next_codepoint(lexer, &cp);
-            continue;
+        while (is_whitespace(cp)) {
+            NEXT_CODEPOINT;
         }
+        start = lexer->offset - 1;
 
         // Handle single-line comments
         if (cp == '/') {
@@ -217,6 +217,5 @@ Token lexer_next_token(Lexer *lexer) {
                 assert(!"Unknown character");
             }
         }
-
     }
 }

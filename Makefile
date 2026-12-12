@@ -1,5 +1,5 @@
 CC := gcc
-CFLAGS := -std=c99 -Wall -Werror -g -MMD
+CFLAGS := -std=c99 -Wall -Werror -Wextra -g -MMD -fsanitize=address
 
 SRC := src
 
